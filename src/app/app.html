@@ -3,7 +3,7 @@
   <h2>All Information From the National Weather Service</h2>
   <div class="search-panel">
     <label for="searchBox">Enter City:</label>
-    <input id="searchBox" type="text" [(ngModel)]="cityName" placeholder="Example: Columbia, SC" />
+    <input id="searchBox" type="text" [(ngModel)]="cityName" placeholder="Columbia, SC" />
     <button (click)="getWeather()">Get Weather</button>
   </div>
   @if (isLoading()) {
