@@ -16,7 +16,7 @@ export class WeatherService {
   });
 
   // Search for a city and retrieve its coordinates
-   public getForecastByCity(cityName: string, hourly: boolean = false): Observable<{ city: string; state: string; periods: ForecastPeriod[]; }> {
+   public getForecastByCity(cityName: string, hourly: boolean = false, daily: boolean = false): Observable<{ city: string; state: string; periods: ForecastPeriod[]; }> {
     const geoRequest = `${this.geoUrl}?name=${encodeURIComponent(cityName)}&count=1&language=en`;
     return this.http.get<GeocodingResponse>(geoRequest).pipe(
       switchMap(response => {
@@ -30,19 +30,13 @@ export class WeatherService {
         const latitude = location.latitude;
         const longitude = location.longitude;
         // Retrieve the NWS forecast
-        return this.getForecast(latitude, longitude, hourly).pipe(
-          map(forecast => ({
-            ...forecast,
-            city: location.name,
-            state: location.admin1 || location.country
-          }))
-        );
+        return this.getForecast(latitude, longitude, hourly, daily);
       })
     );
   }
 
   // Retrieve the forecast using coordinates
-  protected getForecast(latitude: number, longitude: number, hourly: boolean = false): Observable<{city: string; state: string; periods: ForecastPeriod[];}> {
+  protected getForecast(latitude: number, longitude: number, hourly: boolean = false, daily: boolean = false): Observable<{city: string; state: string; periods: ForecastPeriod[];}> {
     const pointUrl = `${this.apiUrl}/points/${latitude},${longitude}`;
     return this.http.get<WeatherPointResponse>(pointUrl, { headers: this.headers }).pipe(
       switchMap(response => {
@@ -52,7 +46,7 @@ export class WeatherService {
           map(forecast => ({
             city: properties.relativeLocation.properties.city,
             state: properties.relativeLocation.properties.state,
-            periods: forecast.properties.periods
+            periods: daily ? [forecast.properties.periods[0], forecast.properties.periods[1]]: forecast.properties.periods
           }))
         );
       })

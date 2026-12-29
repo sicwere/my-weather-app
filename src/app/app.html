@@ -3,7 +3,7 @@
   <h2>All Information From the National Weather Service</h2>
   <div class="search-panel">
     <label for="searchBox">Enter City:</label>
-    <input id="searchBox" type="text" [(ngModel)]="cityName" placeholder="Columbia, SC" />
+    <input id="searchBox" type="text" [(ngModel)]="cityName" placeholder="example: Columbia, SC" />
     <button (click)="getWeather()">Get Weather</button>
   </div>
   @if (isLoading()) {
@@ -19,13 +19,13 @@
   @if (periods().length > 0) {
     <div class="location">
       <h2>Weather for {{ city() }}, {{ state() }}</h2>
-      <button (click)="toggleForecast('h')">
+      <button (click)="toggleForecast('h')" class="hourButton">
         Hourly Forecast
       </button>
-      <button (click)="toggleForecast('d')">
+      <button (click)="toggleForecast('d')" class="dayButton">
         Daily Forecast
       </button>
-      <button (click)="toggleForecast('w')">
+      <button (click)="toggleForecast('w')" class="weekButton">
         Weekly Forecast
       </button>
     </div>

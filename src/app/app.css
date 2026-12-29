@@ -24,9 +24,10 @@ h2 {
   border-radius: 10px;
 }
 
-input {
-  padding: 10px;
-  width: 130px;
+.search-panel input {
+  width: 280px;
+  padding: 12px;
+  font-size: 16px;
   border: 1px solid #ccc;
   border-radius: 5px;
 }
@@ -44,6 +45,14 @@ button:hover {
   background: #0d4778;
 }
 
+.hourButton {
+  margin-right: 5px;
+}
+
+.weekButton {
+  margin-left: 5px;
+}
+
 .loading {
   text-align: center;
   color: #1769aa;
@@ -54,4 +63,34 @@ button:hover {
 .error {
   color: red;
   text-align: center;
+}
+
+.location {
+  text-align: center;
+  margin: 25px 0;
+}
+
+.forecast-container {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+}
+
+.weather-card {
+  background: #f5f8fc;
+  padding: 18px;
+  border-radius: 10px;
+  text-align: center;
+  border: 1px solid #ddd;
+}
+
+.weather-card img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+}
+
+.weather-card p {
+  line-height: 1.5;
 }

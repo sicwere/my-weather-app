@@ -29,7 +29,7 @@ export class App {
         this.isLoading.set(true);
         this.error.set('');
         this.periods.set([]);
-        this.weatherService.getForecastByCity(this.cityName, this.forecastType() === 'h')
+        this.weatherService.getForecastByCity(this.cityName, this.forecastType() === 'h', this.forecastType() === 'd')
           .subscribe({
             next: (response) => {
               this.city.set(response.city);
