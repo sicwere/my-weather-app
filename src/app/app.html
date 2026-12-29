@@ -18,7 +18,7 @@
   }
   @if (periods().length > 0) {
     <div class="location">
-      <h2>Weather for {{ city() }}, {{ state() }}</h2>
+      <h3>Weather for {{ city() }}, {{ state() }}</h3>
       <button (click)="toggleForecast('h')" class="hourButton">
         Hourly Forecast
       </button>
@@ -33,10 +33,15 @@
       @for (period of periods(); track period.number) {
         <div class="weather-card">
           <h3>{{ period.name }}</h3>
+          <h3>{{ period.startTime | date:'longDate' }}</h3>
+          @if(forecastType() === 'h')
+          {
+            <h3>{{ period.startTime | date:'shortTime' }}</h3>
+          }
           <img [src]="period.icon" [alt]="period.shortForecast" />
-          <h2>{{ period.temperature }}°{{ period.temperatureUnit }}</h2>
+          <p>{{ period.temperature }}°{{ period.temperatureUnit }}</p>
           <p>{{ period.shortForecast }}</p>
-          <p>Wind: {{ period.windSpeed }}{{ period.windDirection }}</p>
+          <p>Wind: {{ period.windSpeed }} {{ period.windDirection }}</p>
           <p>{{ period.detailedForecast }}</p>
         </div>
       }

@@ -1,10 +1,11 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { JsonPipe, DatePipe } from '@angular/common';
 import { ForecastPeriod } from './models/weather.model';
 import { WeatherService } from './services/weather.service';
 
 @Component({
-  imports: [FormsModule],
+  imports: [FormsModule, JsonPipe, DatePipe],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
